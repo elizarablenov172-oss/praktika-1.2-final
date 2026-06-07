@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>09 · Сумма двух наибольших</title>
+    <link rel="stylesheet" href="../css/landing.css">
+    <link rel="stylesheet" href="../Task-01-палиндром/style.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+    <div class="brand"><span class="brand-mark">+</span><span class="brand-name">09 · Сумма двух наибольших</span></div>
+    <nav class="topnav"><a href="../index.html">← К списку задач</a></nav>
+</header>
+
+<main class="task">
+    <h1>Сумма двух наибольших элементов массива</h1>
+    <p class="lead">Один проход <strong>O(n)</strong>, два указателя <code>first</code> и
+        <code>second</code>. Используем <code>≥</code> — чтобы массив
+        <code>[5, 5, 5]</code> дал <code>10</code>.</p>
+
+    <section class="panel">
+        <label for="inp">Введите массив (числа через запятую или пробел):</label>
+        <input type="text" id="inp" value="3, 7, 2, 9, 5, 8, 1">
+        <div class="row">
+            <button id="btn" type="button">Посчитать</button>
+            <button id="ex" type="button" class="ghost">Случайный пример</button>
+        </div>
+        <div id="out" class="out" aria-live="polite"></div>
+        <div id="nums" class="num-list"></div>
+    </section>
+
+    <section class="panel info">
+        <h2>Псевдокод</h2>
+        <pre><code>let first = -Infinity;
+let second = -Infinity;
+for (const x of arr) {
+  if (x >= first) {       // ≥ важен для дубликатов
+    second = first;
+    first  = x;
+  } else if (x >= second) {
+    second = x;
+  }
+}
+return first + second;</code></pre>
+        <h2>Примеры</h2>
+        <ul>
+            <li><code>[3, 7, 2, 9, 5]</code> → <code>9 + 7 = 16</code></li>
+            <li><code>[5, 5, 5, 5]</code> → <code>5 + 5 = 10</code></li>
+            <li><code>[-3, -1, -7]</code> → <code>-1 + (-3) = -4</code></li>
+        </ul>
+    </section>
+</main>
+<script src="script.js"></script>
+</body>
+</html>

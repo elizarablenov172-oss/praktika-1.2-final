@@ -1,0 +1,46 @@
+# ===== Секреты =====
+.env
+**/.env
+
+# ===== ОС / редакторы =====
+.DS_Store
+Thumbs.db
+desktop.ini
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# ===== Word/Office временные =====
+~$*
+*.tmp
+
+# ===== Учебные методички и отчёты =====
+WSK*.pdf
+*.docx
+*Отчет*
+*BACKUP*
+
+# ===== Скриншоты и вспомогательные скрипты =====
+screenshots/
+_build.ps1
+_check.ps1
+_rename_h2.ps1
+_shoot.ps1
+_toc.ps1
+
+# ===== Runtime данные (Module D — записи, история, users.txt из Task-07/08) =====
+moduleD-clinic/app/public/data/
+moduleRO52/app/public/data/*.txt
+moduleRO52/app/public/data/*.log
+
+# ===== Docker volumes (не нужно в git, поднимаются compose'ом) =====
+*.sqlite
+*.db
+postgres_data/
+mysql_data/
+
+# ===== Node (на всякий случай) =====
+node_modules/
+package-lock.json

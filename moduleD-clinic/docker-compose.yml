@@ -1,0 +1,45 @@
+# Локальный docker-compose для разработки модуля D отдельно от корневого.
+# Если запускаешь из корня D:\задания_1.2\ — этот файл не нужен.
+name: medika-clinic-only
+
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: medika-clinic-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: medika
+      POSTGRES_PASSWORD: medika_pass_2026
+      POSTGRES_DB: medika_db
+    volumes:
+      - medika_pgdata:/var/lib/postgresql/data
+      - ./db/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U medika -d medika_db"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: medika-clinic-web
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DB_HOST: db
+      DB_PORT: "5432"
+      DB_NAME: medika_db
+      DB_USER: medika
+      DB_PASSWORD: medika_pass_2026
+    ports:
+      - "8190:80"
+    volumes:
+      - ./app:/var/www/html
+
+volumes:
+  medika_pgdata:
+    name: medika_pgdata

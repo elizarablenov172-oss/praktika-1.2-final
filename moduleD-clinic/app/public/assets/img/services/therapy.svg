@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#00d4cc"/><stop offset="100%" stop-color="#00a39d"/></linearGradient></defs>
+  <!-- Стетоскоп -->
+  <path d="M18 10 Q18 28 28 32 Q38 36 38 50" fill="none" stroke="url(#g)" stroke-width="3.5" stroke-linecap="round"/>
+  <path d="M14 10 L22 10" stroke="url(#g)" stroke-width="3.5" stroke-linecap="round"/>
+  <path d="M14 10 L14 18 Q14 22 18 22 Q22 22 22 18 L22 10" fill="none" stroke="url(#g)" stroke-width="3.5" stroke-linecap="round"/>
+  <circle cx="38" cy="52" r="8" fill="url(#g)"/>
+  <circle cx="38" cy="52" r="4" fill="#fff"/>
+</svg>

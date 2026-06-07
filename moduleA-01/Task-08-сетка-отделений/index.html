@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>08 · Сетка отделений</title>
+    <link rel="stylesheet" href="../css/landing.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+    <div class="brand"><span class="brand-mark">+</span><span class="brand-name">08 · Сетка отделений</span></div>
+    <nav class="topnav"><a href="../index.html">← К списку задач</a></nav>
+</header>
+
+<main class="task">
+    <h1>Отделения клиники МЕДИКА</h1>
+    <p class="lead">Шесть отделений на сетке 4 колонки × 3 ряда через
+        <code>grid-template-areas</code>. На мобильном — стек.</p>
+
+    <section class="depts">
+        <article class="dept dept-therapy">
+            <div class="dept-icon">🩺</div>
+            <h3>Терапия</h3>
+            <p>Первичный приём, диспансеризация</p>
+        </article>
+        <article class="dept dept-surgery">
+            <div class="dept-icon">⚕️</div>
+            <h3>Хирургия</h3>
+            <p>Амбулаторные операции, дневной стационар</p>
+        </article>
+        <article class="dept dept-pediatry">
+            <div class="dept-icon">🧸</div>
+            <h3>Педиатрия</h3>
+            <p>Приём детей от 0 до 18 лет</p>
+        </article>
+        <article class="dept dept-stomato">
+            <div class="dept-icon">🦷</div>
+            <h3>Стоматология</h3>
+            <p>Терапия, хирургия, ортопедия</p>
+        </article>
+        <article class="dept dept-cardio">
+            <div class="dept-icon">❤️</div>
+            <h3>Кардиология</h3>
+            <p>ЭКГ, холтер, эхо-КГ</p>
+        </article>
+        <article class="dept dept-diag">
+            <div class="dept-icon">🔬</div>
+            <h3>Диагностика</h3>
+            <p>УЗИ, рентген, лаборатория</p>
+        </article>
+    </section>
+
+    <section class="panel info">
+        <h2>Схема областей</h2>
+        <pre><code>"therapy therapy surgery   surgery"
+"therapy therapy pediatry  stomato"
+"cardio  diag    pediatry  stomato"</code></pre>
+    </section>
+</main>
+</body>
+</html>

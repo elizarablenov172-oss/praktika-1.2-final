@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#5fa8e8"/><stop offset="100%" stop-color="#0b3a5b"/></linearGradient></defs>
+  <path d="M32 10 Q18 8 14 22 Q12 38 20 50 Q24 56 28 56 Q30 56 30 50 L30 42 Q30 38 32 38 Q34 38 34 42 L34 50 Q34 56 36 56 Q40 56 44 50 Q52 38 50 22 Q46 8 32 10 Z" fill="url(#g)"/>
+  <!-- Блик -->
+  <ellipse cx="24" cy="22" rx="3" ry="6" fill="#fff" opacity="0.5"/>
+</svg>

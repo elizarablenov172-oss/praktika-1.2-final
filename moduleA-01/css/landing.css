@@ -1,0 +1,249 @@
+/* === МЕДИКА · Module A — landing (dark theme) === */
+
+:root {
+    --bg: #0b1220;
+    --bg-2: #111a2e;
+    --surface: #172238;
+    --surface-2: #1d2a44;
+    --border: #263452;
+    --text: #e6edf7;
+    --muted: #8a99b8;
+    --primary: #00a39d;
+    --primary-glow: #00d4cc;
+    --accent: #4f8cff;
+    --js: #f1c40f;
+    --css: #4f8cff;
+    --html: #e8586e;
+    --easy: #2ecc71;
+    --medium: #f39c12;
+    --hard: #e8586e;
+    --radius: 14px;
+    --shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Inter', 'Segoe UI', system-ui, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.55;
+}
+
+body {
+    background:
+        radial-gradient(800px 600px at 10% -20%, rgba(0, 163, 157, 0.18), transparent 70%),
+        radial-gradient(700px 500px at 110% 0%, rgba(79, 140, 255, 0.16), transparent 70%),
+        var(--bg);
+    min-height: 100vh;
+}
+
+/* topbar */
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 18px 32px;
+    border-bottom: 1px solid var(--border);
+    backdrop-filter: blur(8px);
+    background: rgba(11, 18, 32, 0.7);
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-weight: 700;
+}
+.brand-mark {
+    display: inline-grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 9px;
+    background: linear-gradient(135deg, var(--primary), var(--primary-glow));
+    color: #03241f;
+    font-size: 22px;
+    font-weight: 900;
+    box-shadow: 0 6px 18px rgba(0, 163, 157, 0.45);
+}
+.brand-name { letter-spacing: 0.4px; }
+.topnav { display: flex; gap: 22px; }
+.topnav a {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 14px;
+    transition: color 0.15s;
+}
+.topnav a:hover { color: var(--text); }
+
+/* hero */
+.hero {
+    text-align: center;
+    padding: 80px 24px 50px;
+    max-width: 920px;
+    margin: 0 auto;
+}
+.hero h1 {
+    font-size: clamp(34px, 5vw, 52px);
+    margin: 0 0 16px;
+    background: linear-gradient(120deg, #fff 0%, #b9d6ff 60%, var(--primary-glow) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    line-height: 1.1;
+}
+.lead {
+    font-size: 18px;
+    color: var(--muted);
+    max-width: 700px;
+    margin: 0 auto 36px;
+}
+.hero-stats {
+    display: flex;
+    justify-content: center;
+    gap: 48px;
+    flex-wrap: wrap;
+}
+.hero-stats div {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+.hero-stats strong {
+    font-size: 36px;
+    color: var(--primary-glow);
+}
+.hero-stats span {
+    color: var(--muted);
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    margin-top: 4px;
+}
+
+/* grid of cards */
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+    gap: 22px;
+    padding: 40px 32px 80px;
+    max-width: 1280px;
+    margin: 0 auto;
+}
+.card {
+    position: relative;
+    display: block;
+    padding: 26px 24px 22px;
+    border-radius: var(--radius);
+    background: linear-gradient(160deg, var(--surface), var(--surface-2));
+    border: 1px solid var(--border);
+    color: var(--text);
+    text-decoration: none;
+    transition: transform 0.18s ease, border-color 0.18s, box-shadow 0.18s;
+    overflow: hidden;
+}
+.card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(400px 200px at 0% 0%, rgba(0, 212, 204, 0.08), transparent 60%);
+    opacity: 0;
+    transition: opacity 0.2s;
+    pointer-events: none;
+}
+.card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(0, 212, 204, 0.45);
+    box-shadow: var(--shadow);
+}
+.card:hover::before { opacity: 1; }
+.card-num {
+    font-family: 'JetBrains Mono', 'Courier New', monospace;
+    font-size: 13px;
+    color: var(--muted);
+    letter-spacing: 2px;
+}
+.card h3 {
+    margin: 6px 0 10px;
+    font-size: 21px;
+    line-height: 1.25;
+}
+.card p {
+    margin: 0 0 18px;
+    color: var(--muted);
+    font-size: 14px;
+}
+.card code {
+    background: rgba(0, 212, 204, 0.12);
+    color: var(--primary-glow);
+    padding: 1px 5px;
+    border-radius: 4px;
+    font-size: 12px;
+}
+.tags { display: flex; gap: 8px; flex-wrap: wrap; }
+.tag {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    padding: 4px 9px;
+    border-radius: 99px;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid var(--border);
+}
+.tag-js   { color: var(--js);   border-color: rgba(241, 196, 15, 0.35); }
+.tag-css  { color: var(--css);  border-color: rgba(79, 140, 255, 0.4); }
+.tag-html { color: var(--html); border-color: rgba(232, 88, 110, 0.4); }
+.diff-easy   { color: var(--easy);   border-color: rgba(46, 204, 113, 0.4); }
+.diff-medium { color: var(--medium); border-color: rgba(243, 156, 18, 0.4); }
+.diff-hard   { color: var(--hard);   border-color: rgba(232, 88, 110, 0.4); }
+
+/* about */
+.about {
+    max-width: 920px;
+    margin: 0 auto;
+    padding: 60px 32px 80px;
+    color: var(--muted);
+}
+.about h2 {
+    color: var(--text);
+    margin: 0 0 18px;
+    font-size: 28px;
+}
+.about strong { color: var(--primary-glow); }
+.about code {
+    background: rgba(255, 255, 255, 0.06);
+    padding: 1px 6px;
+    border-radius: 4px;
+    color: var(--primary-glow);
+    font-size: 13px;
+}
+
+/* footer */
+.foot {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 22px 32px;
+    border-top: 1px solid var(--border);
+    color: var(--muted);
+    font-size: 13px;
+}
+.foot a {
+    color: var(--primary-glow);
+    text-decoration: none;
+}
+.foot a:hover { text-decoration: underline; }
+
+@media (max-width: 600px) {
+    .topbar { padding: 14px 18px; }
+    .topnav { gap: 14px; }
+    .hero { padding: 50px 18px 30px; }
+    .grid { padding: 30px 18px 60px; }
+    .hero-stats { gap: 28px; }
+}

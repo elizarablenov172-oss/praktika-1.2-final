@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 700" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="g3" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1a2a4a"/>
+      <stop offset="100%" stop-color="#0b3a5b"/>
+    </linearGradient>
+  </defs>
+  <rect width="1600" height="700" fill="url(#g3)"/>
+  <!-- Кольца МРТ -->
+  <g transform="translate(1100,350)" opacity="0.22">
+    <ellipse cx="0" cy="0" rx="260" ry="180" fill="none" stroke="#00d4cc" stroke-width="3"/>
+    <ellipse cx="0" cy="0" rx="200" ry="140" fill="none" stroke="#00d4cc" stroke-width="2"/>
+    <ellipse cx="0" cy="0" rx="140" ry="100" fill="none" stroke="#00d4cc" stroke-width="1.5"/>
+    <ellipse cx="0" cy="0" rx="80" ry="60" fill="rgba(0,212,204,0.15)"/>
+  </g>
+  <!-- Точки данных -->
+  <g fill="rgba(0,212,204,0.4)">
+    <circle cx="120" cy="200" r="3"/>
+    <circle cx="170" cy="250" r="3"/>
+    <circle cx="220" cy="220" r="3"/>
+    <circle cx="270" cy="280" r="3"/>
+    <circle cx="320" cy="240" r="3"/>
+    <circle cx="370" cy="320" r="3"/>
+    <circle cx="420" cy="280" r="3"/>
+  </g>
+</svg>

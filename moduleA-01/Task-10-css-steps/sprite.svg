@@ -1,0 +1,199 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 200" width="800" height="200">
+  <!-- 8 кадров ходьбы по 100×200 — высокий контраст, чтобы анимация была явной -->
+  <defs>
+    <linearGradient id="coat" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%"  stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#dbe5f0"/>
+    </linearGradient>
+    <linearGradient id="pants" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%"  stop-color="#3a5a8c"/>
+      <stop offset="100%" stop-color="#1f3a5c"/>
+    </linearGradient>
+    <radialGradient id="skin" cx="0.5" cy="0.4">
+      <stop offset="0%"  stop-color="#fbe0c2"/>
+      <stop offset="100%" stop-color="#e3bf94"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Фигура медбрата: один шаблон через <use>, кадры различаются только rotation ног и рук -->
+  <symbol id="man" viewBox="0 0 100 200">
+    <!-- голова -->
+    <circle cx="50" cy="40" r="22" fill="url(#skin)"/>
+    <!-- шапочка медика -->
+    <path d="M28,38 Q50,18 72,38 L72,42 L28,42 Z" fill="#00a39d" stroke="#008580" stroke-width="0.5"/>
+    <rect x="44" y="22" width="12" height="3" fill="#fff"/>
+    <rect x="48.5" y="18" width="3" height="12" fill="#fff"/>
+    <!-- глаза -->
+    <circle cx="42" cy="42" r="1.8" fill="#1a1a1a"/>
+    <circle cx="58" cy="42" r="1.8" fill="#1a1a1a"/>
+    <!-- лёгкая улыбка -->
+    <path d="M44,52 Q50,56 56,52" fill="none" stroke="#a85a52" stroke-width="1.5" stroke-linecap="round"/>
+    <!-- шея -->
+    <rect x="46" y="60" width="8" height="8" fill="url(#skin)"/>
+    <!-- халат -->
+    <path d="M22,72 Q22,68 28,66 L42,68 L50,72 L58,68 L72,66 Q78,68 78,72 L78,140 L22,140 Z"
+          fill="url(#coat)" stroke="#9aaec4" stroke-width="1"/>
+    <!-- v-вырез -->
+    <path d="M42,68 L50,82 L58,68 L58,72 L50,86 L42,72 Z" fill="#f4f9ff" stroke="#9aaec4" stroke-width="0.5"/>
+    <!-- стетоскоп -->
+    <path d="M44,72 Q38,85 44,98" fill="none" stroke="#1a2638" stroke-width="2.5"/>
+    <circle cx="44" cy="100" r="4.5" fill="#1a2638"/>
+    <circle cx="44" cy="100" r="2.5" fill="#3d4f6e"/>
+    <!-- значок-крест на халате -->
+    <rect x="60" y="92" width="10" height="10" rx="1" fill="#00a39d"/>
+    <rect x="64" y="93" width="2" height="8" fill="#fff"/>
+    <rect x="61" y="96" width="8" height="2" fill="#fff"/>
+  </symbol>
+
+  <!-- Кадр 1: левая нога ВПЕРЁД, правая рука ВПЕРЁД -->
+  <g transform="translate(0,0)">
+    <use href="#man"/>
+    <!-- левая рука (на нас правая) — назад -->
+    <g transform="rotate(-25 22 75)">
+      <rect x="14" y="72" width="10" height="40" rx="3" fill="url(#coat)" stroke="#9aaec4" stroke-width="1"/>
+      <circle cx="19" cy="115" r="5" fill="url(#skin)"/>
+    </g>
+    <!-- правая рука (на нас левая) — вперёд -->
+    <g transform="rotate(25 78 75)">
+      <rect x="76" y="72" width="10" height="40" rx="3" fill="url(#coat)" stroke="#9aaec4" stroke-width="1"/>
+      <circle cx="81" cy="115" r="5" fill="url(#skin)"/>
+    </g>
+    <!-- ноги -->
+    <g transform="rotate(20 42 142)">
+      <rect x="36" y="140" width="14" height="44" rx="3" fill="url(#pants)"/>
+      <rect x="32" y="180" width="20" height="10" rx="2" fill="#1a1a1a"/>
+    </g>
+    <g transform="rotate(-20 58 142)">
+      <rect x="50" y="140" width="14" height="44" rx="3" fill="url(#pants)"/>
+      <rect x="46" y="180" width="20" height="10" rx="2" fill="#1a1a1a"/>
+    </g>
+  </g>
+
+  <!-- Кадр 2: ноги вместе, переход -->
+  <g transform="translate(100,0)">
+    <use href="#man"/>
+    <g transform="rotate(-10 22 75)">
+      <rect x="14" y="72" width="10" height="40" rx="3" fill="url(#coat)" stroke="#9aaec4" stroke-width="1"/>
+      <circle cx="19" cy="115" r="5" fill="url(#skin)"/>
+    </g>
+    <g transform="rotate(10 78 75)">
+      <rect x="76" y="72" width="10" height="40" rx="3" fill="url(#coat)" stroke="#9aaec4" stroke-width="1"/>
+      <circle cx="81" cy="115" r="5" fill="url(#skin)"/>
+    </g>
+    <rect x="38" y="140" width="14" height="44" rx="3" fill="url(#pants)"/>
+    <rect x="48" y="140" width="14" height="44" rx="3" fill="url(#pants)"/>
+    <rect x="34" y="180" width="20" height="10" rx="2" fill="#1a1a1a"/>
+    <rect x="46" y="180" width="20" height="10" rx="2" fill="#1a1a1a"/>
+  </g>
+
+  <!-- Кадр 3: правая нога ВПЕРЁД, левая рука ВПЕРЁД (зеркало кадра 1) -->
+  <g transform="translate(200,0)">
+    <use href="#man"/>
+    <g transform="rotate(25 22 75)">
+      <rect x="14" y="72" width="10" height="40" rx="3" fill="url(#coat)" stroke="#9aaec4" stroke-width="1"/>
+      <circle cx="19" cy="115" r="5" fill="url(#skin)"/>
+    </g>
+    <g transform="rotate(-25 78 75)">
+      <rect x="76" y="72" width="10" height="40" rx="3" fill="url(#coat)" stroke="#9aaec4" stroke-width="1"/>
+      <circle cx="81" cy="115" r="5" fill="url(#skin)"/>
+    </g>
+    <g transform="rotate(-20 42 142)">
+      <rect x="36" y="140" width="14" height="44" rx="3" fill="url(#pants)"/>
+      <rect x="32" y="180" width="20" height="10" rx="2" fill="#1a1a1a"/>
+    </g>
+    <g transform="rotate(20 58 142)">
+      <rect x="50" y="140" width="14" height="44" rx="3" fill="url(#pants)"/>
+      <rect x="46" y="180" width="20" height="10" rx="2" fill="#1a1a1a"/>
+    </g>
+  </g>
+
+  <!-- Кадр 4: ноги вместе (как 2) -->
+  <g transform="translate(300,0)">
+    <use href="#man"/>
+    <g transform="rotate(10 22 75)">
+      <rect x="14" y="72" width="10" height="40" rx="3" fill="url(#coat)" stroke="#9aaec4" stroke-width="1"/>
+      <circle cx="19" cy="115" r="5" fill="url(#skin)"/>
+    </g>
+    <g transform="rotate(-10 78 75)">
+      <rect x="76" y="72" width="10" height="40" rx="3" fill="url(#coat)" stroke="#9aaec4" stroke-width="1"/>
+      <circle cx="81" cy="115" r="5" fill="url(#skin)"/>
+    </g>
+    <rect x="38" y="140" width="14" height="44" rx="3" fill="url(#pants)"/>
+    <rect x="48" y="140" width="14" height="44" rx="3" fill="url(#pants)"/>
+    <rect x="34" y="180" width="20" height="10" rx="2" fill="#1a1a1a"/>
+    <rect x="46" y="180" width="20" height="10" rx="2" fill="#1a1a1a"/>
+  </g>
+
+  <!-- Кадры 5-8 = повторяют 1-4 (8 кадров для более плавной анимации) -->
+  <g transform="translate(400,0)">
+    <use href="#man"/>
+    <g transform="rotate(-25 22 75)">
+      <rect x="14" y="72" width="10" height="40" rx="3" fill="url(#coat)" stroke="#9aaec4" stroke-width="1"/>
+      <circle cx="19" cy="115" r="5" fill="url(#skin)"/>
+    </g>
+    <g transform="rotate(25 78 75)">
+      <rect x="76" y="72" width="10" height="40" rx="3" fill="url(#coat)" stroke="#9aaec4" stroke-width="1"/>
+      <circle cx="81" cy="115" r="5" fill="url(#skin)"/>
+    </g>
+    <g transform="rotate(20 42 142)">
+      <rect x="36" y="140" width="14" height="44" rx="3" fill="url(#pants)"/>
+      <rect x="32" y="180" width="20" height="10" rx="2" fill="#1a1a1a"/>
+    </g>
+    <g transform="rotate(-20 58 142)">
+      <rect x="50" y="140" width="14" height="44" rx="3" fill="url(#pants)"/>
+      <rect x="46" y="180" width="20" height="10" rx="2" fill="#1a1a1a"/>
+    </g>
+  </g>
+
+  <g transform="translate(500,0)">
+    <use href="#man"/>
+    <g transform="rotate(-10 22 75)">
+      <rect x="14" y="72" width="10" height="40" rx="3" fill="url(#coat)" stroke="#9aaec4" stroke-width="1"/>
+      <circle cx="19" cy="115" r="5" fill="url(#skin)"/>
+    </g>
+    <g transform="rotate(10 78 75)">
+      <rect x="76" y="72" width="10" height="40" rx="3" fill="url(#coat)" stroke="#9aaec4" stroke-width="1"/>
+      <circle cx="81" cy="115" r="5" fill="url(#skin)"/>
+    </g>
+    <rect x="38" y="140" width="14" height="44" rx="3" fill="url(#pants)"/>
+    <rect x="48" y="140" width="14" height="44" rx="3" fill="url(#pants)"/>
+    <rect x="34" y="180" width="20" height="10" rx="2" fill="#1a1a1a"/>
+    <rect x="46" y="180" width="20" height="10" rx="2" fill="#1a1a1a"/>
+  </g>
+
+  <g transform="translate(600,0)">
+    <use href="#man"/>
+    <g transform="rotate(25 22 75)">
+      <rect x="14" y="72" width="10" height="40" rx="3" fill="url(#coat)" stroke="#9aaec4" stroke-width="1"/>
+      <circle cx="19" cy="115" r="5" fill="url(#skin)"/>
+    </g>
+    <g transform="rotate(-25 78 75)">
+      <rect x="76" y="72" width="10" height="40" rx="3" fill="url(#coat)" stroke="#9aaec4" stroke-width="1"/>
+      <circle cx="81" cy="115" r="5" fill="url(#skin)"/>
+    </g>
+    <g transform="rotate(-20 42 142)">
+      <rect x="36" y="140" width="14" height="44" rx="3" fill="url(#pants)"/>
+      <rect x="32" y="180" width="20" height="10" rx="2" fill="#1a1a1a"/>
+    </g>
+    <g transform="rotate(20 58 142)">
+      <rect x="50" y="140" width="14" height="44" rx="3" fill="url(#pants)"/>
+      <rect x="46" y="180" width="20" height="10" rx="2" fill="#1a1a1a"/>
+    </g>
+  </g>
+
+  <g transform="translate(700,0)">
+    <use href="#man"/>
+    <g transform="rotate(10 22 75)">
+      <rect x="14" y="72" width="10" height="40" rx="3" fill="url(#coat)" stroke="#9aaec4" stroke-width="1"/>
+      <circle cx="19" cy="115" r="5" fill="url(#skin)"/>
+    </g>
+    <g transform="rotate(-10 78 75)">
+      <rect x="76" y="72" width="10" height="40" rx="3" fill="url(#coat)" stroke="#9aaec4" stroke-width="1"/>
+      <circle cx="81" cy="115" r="5" fill="url(#skin)"/>
+    </g>
+    <rect x="38" y="140" width="14" height="44" rx="3" fill="url(#pants)"/>
+    <rect x="48" y="140" width="14" height="44" rx="3" fill="url(#pants)"/>
+    <rect x="34" y="180" width="20" height="10" rx="2" fill="#1a1a1a"/>
+    <rect x="46" y="180" width="20" height="10" rx="2" fill="#1a1a1a"/>
+  </g>
+</svg>

@@ -1,0 +1,30 @@
+:root {
+    --c-primary:    #0b3a5b;
+    --c-primary-2:  #144c78;
+    --c-accent:     #00a39d;
+    --c-accent-2:   #00d4cc;
+    --c-warn:       #e8586e;
+    --c-success:    #2ecc71;
+    --c-bg:         #f4f8fb;
+    --c-bg-2:       #ffffff;
+    --c-text:       #1a2638;
+    --c-muted:      #6b7a8f;
+    --c-border:     #dfe7f0;
+    --c-border-2:   #c9d6e3;
+
+    --shadow-sm:    0 2px 8px rgba(11, 58, 91, 0.06);
+    --shadow-md:    0 8px 24px rgba(11, 58, 91, 0.10);
+    --shadow-lg:    0 20px 60px rgba(11, 58, 91, 0.18);
+
+    --radius-sm:    8px;
+    --radius:       14px;
+    --radius-lg:    20px;
+
+    --font-h:       'Inter', 'Segoe UI', system-ui, sans-serif;
+    --font-body:    'Inter', 'Segoe UI', system-ui, sans-serif;
+
+    --wrap:         1240px;
+    --wrap-narrow:  720px;
+
+    --transition:   0.18s cubic-bezier(0.4, 0, 0.2, 1);
+}

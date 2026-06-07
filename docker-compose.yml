@@ -1,0 +1,63 @@
+name: medika-stack
+
+services:
+  medika-landing:
+    image: nginx:1.27-alpine
+    container_name: medika-landing
+    restart: unless-stopped
+    ports:
+      - "8181:80"
+    volumes:
+      - ./moduleA-01:/usr/share/nginx/html:ro
+    networks:
+      - medika-net
+
+  medika-db:
+    image: postgres:16-alpine
+    container_name: medika-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-medika}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-medika_pass_2026}
+      POSTGRES_DB: ${POSTGRES_DB:-medika_db}
+    volumes:
+      - medika_pgdata:/var/lib/postgresql/data
+      - ./moduleD-clinic/db/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-medika} -d ${POSTGRES_DB:-medika_db}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    networks:
+      - medika-net
+
+  medika-web:
+    build:
+      context: ./moduleD-clinic
+      dockerfile: Dockerfile
+    container_name: medika-web
+    restart: unless-stopped
+    depends_on:
+      medika-db:
+        condition: service_healthy
+    environment:
+      DB_HOST: medika-db
+      DB_PORT: "5432"
+      DB_NAME: ${POSTGRES_DB:-medika_db}
+      DB_USER: ${POSTGRES_USER:-medika}
+      DB_PASSWORD: ${POSTGRES_PASSWORD:-medika_pass_2026}
+      APP_ENV: production
+    ports:
+      - "8190:80"
+    volumes:
+      - ./moduleD-clinic/app:/var/www/html
+    networks:
+      - medika-net
+
+networks:
+  medika-net:
+    driver: bridge
+
+volumes:
+  medika_pgdata:
+    name: medika_pgdata

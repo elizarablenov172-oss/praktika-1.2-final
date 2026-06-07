@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>07 · Цифровые часы</title>
+    <link rel="stylesheet" href="../css/landing.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+    <div class="brand"><span class="brand-mark">+</span><span class="brand-name">07 · Цифровые часы регистратуры</span></div>
+    <nav class="topnav"><a href="../index.html">← К списку задач</a></nav>
+</header>
+
+<main class="task">
+    <h1>Цифровые часы регистратуры</h1>
+    <p class="lead">Часы обновляются раз в секунду. Цифры не «прыгают» благодаря
+        <code>font-variant-numeric: tabular-nums</code>.</p>
+
+    <section class="clock-wrap">
+        <div class="clock">
+            <span id="hh">00</span><span class="sep">:</span><span id="mm">00</span><span class="sep">:</span><span id="ss">00</span>
+        </div>
+        <div class="meta">
+            <div id="date" class="date">—</div>
+            <div id="weekday" class="weekday">—</div>
+        </div>
+    </section>
+
+    <section class="panel info">
+        <h2>Что важно</h2>
+        <ul>
+            <li><code>setInterval(tick, 1000)</code> — обновление каждую секунду.</li>
+            <li><code>String(n).padStart(2, '0')</code> — двузначный вид <code>05</code> вместо <code>5</code>.</li>
+            <li><code>font-variant-numeric: tabular-nums</code> + моноширинный шрифт — цифры одинаковой ширины.</li>
+        </ul>
+    </section>
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>

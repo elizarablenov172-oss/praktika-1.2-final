@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>05 · Лучшие врачи</title>
+    <link rel="stylesheet" href="../css/landing.css">
+    <link rel="stylesheet" href="../Task-01-палиндром/style.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+    <div class="brand"><span class="brand-mark">+</span><span class="brand-name">05 · Лучшие врачи</span></div>
+    <nav class="topnav"><a href="../index.html">← К списку задач</a></nav>
+</header>
+
+<main class="task">
+    <h1>Лучшие врачи смены</h1>
+    <p class="lead">У каждого врача — 7 приёмов, время записано как <code>"M:SS"</code>.
+        Найдём тех, чьё <strong>общее</strong> время <strong>меньше среднего</strong> по смене,
+        отсортируем по возрастанию и выведем JSON.</p>
+
+    <section class="panel">
+        <div class="toolbar">
+            <button id="btn-calc" type="button">Посчитать</button>
+            <button id="btn-load" type="button" class="ghost">Загрузить пример</button>
+            <button id="btn-add" type="button" class="ghost">+ врач</button>
+            <button id="btn-clear" type="button" class="ghost">Очистить</button>
+        </div>
+
+        <div id="editor" class="editor"></div>
+
+        <div id="stats" class="stats" hidden>
+            <div><span>Врачей</span><strong id="s-total">—</strong></div>
+            <div><span>Среднее</span><strong id="s-avg">—</strong></div>
+            <div><span>Лучших</span><strong id="s-best">—</strong></div>
+        </div>
+
+        <div id="winners" class="winners"></div>
+
+        <details class="json-out">
+            <summary>JSON-результат</summary>
+            <pre id="json"></pre>
+        </details>
+    </section>
+
+    <section class="panel info">
+        <h2>Что делает алгоритм</h2>
+        <ol>
+            <li>Парсим <code>"M:SS"</code> в секунды (<code>m*60 + s</code>).</li>
+            <li>Считаем сумму для каждого врача.</li>
+            <li>Среднее по всем = <code>sum / count</code>.</li>
+            <li>Берём тех, у кого <code>total &lt; avg</code>, сортируем по <code>total</code>.</li>
+            <li>Возвращаем <code>JSON.stringify</code> с форматированием.</li>
+        </ol>
+    </section>
+</main>
+<script src="script.js"></script>
+</body>
+</html>

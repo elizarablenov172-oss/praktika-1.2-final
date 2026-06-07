@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Module A — 10 учебных задач · МЕДИКА</title>
+    <link rel="stylesheet" href="css/landing.css">
+    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+</head>
+<body>
+<header class="topbar">
+    <div class="brand">
+        <span class="brand-mark" aria-hidden="true">+</span>
+        <span class="brand-name">МЕДИКА · Module A</span>
+    </div>
+    <nav class="topnav">
+        <a href="#tasks">Задачи</a>
+        <a href="#about">О модуле</a>
+        <a href="http://localhost:8190" target="_blank" rel="noopener">Сайт клиники →</a>
+    </nav>
+</header>
+
+<main>
+    <section class="hero">
+        <h1>10 учебных задач WorldSkills</h1>
+        <p class="lead">HTML, CSS и JavaScript на примере типовых сценариев современной поликлиники.
+            Каждая задача — отдельная страница с готовым решением, описанием и интерактивом.</p>
+        <div class="hero-stats">
+            <div><strong>10</strong><span>задач</span></div>
+            <div><strong>3</strong><span>раздела</span></div>
+            <div><strong>0</strong><span>зависимостей</span></div>
+        </div>
+    </section>
+
+    <section id="tasks" class="grid">
+        <!-- 01 -->
+        <a class="card" href="Task-01-палиндром/index.html">
+            <div class="card-num">01</div>
+            <h3>Палиндром</h3>
+            <p>Проверка строки на палиндром с нормализацией: убираем пробелы и регистр.</p>
+            <div class="tags"><span class="tag tag-js">JS</span><span class="tag diff-easy">Easy</span></div>
+        </a>
+        <!-- 02 -->
+        <a class="card" href="Task-02-длинное-слово/index.html">
+            <div class="card-num">02</div>
+            <h3>Самое длинное слово</h3>
+            <p>Поиск самого длинного слова через unicode-regex <code>\p{L}+</code> — работает с кириллицей.</p>
+            <div class="tags"><span class="tag tag-js">JS</span><span class="tag diff-easy">Easy</span></div>
+        </a>
+        <!-- 03 -->
+        <a class="card" href="Task-03-сетка-ABCDE/index.html">
+            <div class="card-num">03</div>
+            <h3>Сетка A–E</h3>
+            <p>CSS Grid с <code>grid-template-areas</code>. Перестроение под мобильный на 768px.</p>
+            <div class="tags"><span class="tag tag-css">CSS</span><span class="tag tag-html">HTML</span><span class="tag diff-easy">Easy</span></div>
+        </a>
+        <!-- 04 -->
+        <a class="card" href="Task-04-сдвиг-строк/index.html">
+            <div class="card-num">04</div>
+            <h3>Сдвиг строк</h3>
+            <p>Сколько символов сдвига между двумя строками? Алгоритм <code>indexOf(a) ∈ (b+b)</code>.</p>
+            <div class="tags"><span class="tag tag-js">JS</span><span class="tag diff-medium">Medium</span></div>
+        </a>
+        <!-- 05 -->
+        <a class="card" href="Task-05-лучшие-врачи/index.html">
+            <div class="card-num">05</div>
+            <h3>Лучшие врачи</h3>
+            <p>Кто справляется быстрее среднего? Парсинг M:SS, фильтр, сортировка, JSON-вывод.</p>
+            <div class="tags"><span class="tag tag-js">JS</span><span class="tag diff-hard">Hard</span></div>
+        </a>
+        <!-- 06 -->
+        <a class="card" href="Task-06-css-счётчик/index.html">
+            <div class="card-num">06</div>
+            <h3>CSS-счётчик</h3>
+            <p>Сумма выбранных чисел только средствами CSS: <code>counter-reset</code> + <code>:checked</code>.</p>
+            <div class="tags"><span class="tag tag-css">CSS</span><span class="tag tag-html">HTML</span><span class="tag diff-medium">Medium</span></div>
+        </a>
+        <!-- 07 -->
+        <a class="card" href="Task-07-цифровые-часы/index.html">
+            <div class="card-num">07</div>
+            <h3>Цифровые часы</h3>
+            <p>Часы с <code>setInterval</code> и <code>tabular-nums</code>, чтобы цифры не «прыгали».</p>
+            <div class="tags"><span class="tag tag-js">JS</span><span class="tag tag-css">CSS</span><span class="tag diff-easy">Easy</span></div>
+        </a>
+        <!-- 08 -->
+        <a class="card" href="Task-08-сетка-отделений/index.html">
+            <div class="card-num">08</div>
+            <h3>Сетка отделений</h3>
+            <p>Мозаика 4×3: терапия, хирургия, педиатрия, кардиология, стоматология, диагностика.</p>
+            <div class="tags"><span class="tag tag-css">CSS</span><span class="tag diff-medium">Medium</span></div>
+        </a>
+        <!-- 09 -->
+        <a class="card" href="Task-09-сумма-двух-наибольших/index.html">
+            <div class="card-num">09</div>
+            <h3>Сумма двух наибольших</h3>
+            <p>Один проход O(n), два указателя <code>first/second</code>, <code>≥</code> вместо <code>&gt;</code>.</p>
+            <div class="tags"><span class="tag tag-js">JS</span><span class="tag diff-medium">Medium</span></div>
+        </a>
+        <!-- 10 -->
+        <a class="card" href="Task-10-css-steps/index.html">
+            <div class="card-num">10</div>
+            <h3>CSS Steps — анимация</h3>
+            <p>Спрайт-анимация через <code>animation-timing-function: steps(4)</code>.</p>
+            <div class="tags"><span class="tag tag-css">CSS</span><span class="tag diff-hard">Hard</span></div>
+        </a>
+    </section>
+
+    <section id="about" class="about">
+        <h2>О модуле</h2>
+        <p>Модуль A — десять учебных задач, оформленных по требованиям WorldSkills.
+            Каждая задача лежит в своей подпапке, открывается напрямую и работает без сервера.
+            Темы покрывают: алгоритмы на строках/массивах, верстку через CSS Grid, чистый CSS
+            (счётчики, анимации), работу с DOM, <code>localStorage</code> и <code>setInterval</code>.</p>
+        <p>Тематика — современная поликлиника <strong>МЕДИКА</strong> (Москва):
+            расписание врачей, отделения клиники, оценка качества приёма, цифровые часы регистратуры.</p>
+    </section>
+</main>
+
+<footer class="foot">
+    <span>© 2026 МЕДИКА · Module A</span>
+    <a href="http://localhost:8190" target="_blank" rel="noopener">Сайт клиники</a>
+</footer>
+
+<script src="js/landing.js"></script>
+</body>
+</html>

@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>01 · Палиндром</title>
+    <link rel="stylesheet" href="../css/landing.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+    <div class="brand"><span class="brand-mark">+</span><span class="brand-name">01 · Палиндром</span></div>
+    <nav class="topnav"><a href="../index.html">← К списку задач</a></nav>
+</header>
+
+<main class="task">
+    <h1>Палиндром</h1>
+    <p class="lead">Проверка, читается ли строка одинаково в обе стороны. Игнорируем пробелы, дефисы и регистр.</p>
+
+    <section class="panel">
+        <label for="inp">Введите строку:</label>
+        <input type="text" id="inp" placeholder="А роза упала на лапу Азора">
+        <div class="row">
+            <button id="btn" type="button">Проверить</button>
+            <button id="ex" type="button" class="ghost">Загрузить пример</button>
+        </div>
+        <div id="out" class="out" aria-live="polite"></div>
+    </section>
+
+    <section class="panel info">
+        <h2>Алгоритм</h2>
+        <ol>
+            <li>Нормализуем: <code>toLowerCase()</code>, удалить всё кроме букв/цифр.</li>
+            <li>Сравниваем строку с её разворотом — <code>split('').reverse().join('')</code>.</li>
+            <li>Возвращаем <code>true / false</code>.</li>
+        </ol>
+    </section>
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 700" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="g1" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0b3a5b"/>
+      <stop offset="60%" stop-color="#144c78"/>
+      <stop offset="100%" stop-color="#00a39d"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.8" cy="0.2" r="0.8">
+      <stop offset="0%" stop-color="rgba(0,212,204,0.4)"/>
+      <stop offset="100%" stop-color="rgba(0,212,204,0)"/>
+    </radialGradient>
+    <pattern id="grid" width="60" height="60" patternUnits="userSpaceOnUse">
+      <path d="M 60 0 L 0 0 0 60" fill="none" stroke="rgba(255,255,255,0.06)" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="1600" height="700" fill="url(#g1)"/>
+  <rect width="1600" height="700" fill="url(#grid)"/>
+  <rect width="1600" height="700" fill="url(#glow)"/>
+  <!-- Декор: большой медицинский крест -->
+  <g opacity="0.12" transform="translate(1200,350)">
+    <rect x="-60" y="-180" width="120" height="360" rx="20" fill="#ffffff"/>
+    <rect x="-180" y="-60" width="360" height="120" rx="20" fill="#ffffff"/>
+  </g>
+  <!-- Линия пульса -->
+  <path d="M 0 540 L 400 540 L 440 480 L 480 600 L 520 380 L 560 660 L 600 540 L 1600 540"
+        stroke="rgba(0,212,204,0.6)" stroke-width="3" fill="none"/>
+</svg>

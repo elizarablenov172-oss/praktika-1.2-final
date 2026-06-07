@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" preserveAspectRatio="xMidYMid slice">
+  <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#5fa8e8"/><stop offset="100%" stop-color="#0b3a5b"/></linearGradient></defs>
+  <rect width="800" height="500" fill="url(#g)"/>
+  <!-- Щит -->
+  <path d="M400,80 L560,140 L560,280 Q560,400 400,440 Q240,400 240,280 L240,140 Z" fill="rgba(255,255,255,0.18)" stroke="#fff" stroke-width="4"/>
+  <!-- Плюс -->
+  <rect x="380" y="180" width="40" height="160" rx="6" fill="#fff"/>
+  <rect x="320" y="240" width="160" height="40" rx="6" fill="#fff"/>
+</svg>

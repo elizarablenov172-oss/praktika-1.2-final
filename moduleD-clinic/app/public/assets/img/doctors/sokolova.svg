@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#e6f4f3"/>
+      <stop offset="100%" stop-color="#cfe9e7"/>
+    </linearGradient>
+    <linearGradient id="coat" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#e8eef5"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="400" fill="url(#bg)"/>
+  <!-- Шея -->
+  <rect x="170" y="220" width="60" height="50" fill="#f0d4b8"/>
+  <!-- Халат -->
+  <path d="M80,400 L80,310 Q80,260 130,250 L170,260 L200,275 L230,260 L270,250 Q320,260 320,310 L320,400 Z" fill="url(#coat)" stroke="#c5d2e0" stroke-width="1.5"/>
+  <!-- Воротник -->
+  <path d="M170,260 L200,300 L230,260 L230,275 L200,310 L170,275 Z" fill="#ffffff" stroke="#c5d2e0" stroke-width="1"/>
+  <!-- Бейдж -->
+  <rect x="245" y="295" width="34" height="42" rx="3" fill="#00a39d" stroke="#008a85" stroke-width="1"/>
+  <line x1="252" y1="305" x2="272" y2="305" stroke="#ffffff" stroke-width="1.5"/>
+  <line x1="252" y1="312" x2="272" y2="312" stroke="#ffffff" stroke-width="1.5"/>
+  <line x1="252" y1="319" x2="265" y2="319" stroke="#ffffff" stroke-width="1.5"/>
+  <!-- Голова -->
+  <ellipse cx="200" cy="170" rx="62" ry="72" fill="#f4d8bb"/>
+  <!-- Волосы (каре, тёмные) -->
+  <path d="M138,140 Q138,90 200,90 Q262,90 262,140 L262,165 Q255,135 200,135 Q145,135 138,165 Z" fill="#5a3c28"/>
+  <path d="M138,140 L130,200 L145,210 L150,170 Z" fill="#5a3c28"/>
+  <path d="M262,140 L270,200 L255,210 L250,170 Z" fill="#5a3c28"/>
+  <!-- Лицо: глаза -->
+  <ellipse cx="178" cy="170" rx="4" ry="6" fill="#3a3327"/>
+  <ellipse cx="222" cy="170" rx="4" ry="6" fill="#3a3327"/>
+  <!-- Брови -->
+  <path d="M168,158 Q178,154 188,159" stroke="#5a3c28" stroke-width="2" fill="none"/>
+  <path d="M212,159 Q222,154 232,158" stroke="#5a3c28" stroke-width="2" fill="none"/>
+  <!-- Нос -->
+  <path d="M200,180 Q198,195 200,200 Q204,202 206,198" stroke="#d4a87b" stroke-width="1.5" fill="none"/>
+  <!-- Губы -->
+  <path d="M188,213 Q200,220 212,213 Q200,217 188,213 Z" fill="#c47a72"/>
+  <!-- Стетоскоп -->
+  <path d="M180,310 Q170,340 175,365" stroke="#2a3a55" stroke-width="3" fill="none"/>
+  <path d="M220,310 Q230,340 225,365" stroke="#2a3a55" stroke-width="3" fill="none"/>
+  <circle cx="200" cy="370" r="14" fill="#2a3a55"/>
+  <circle cx="200" cy="370" r="9" fill="#3d4f6e"/>
+</svg>

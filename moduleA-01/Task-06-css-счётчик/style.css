@@ -1,0 +1,103 @@
+.task {
+    max-width: 920px;
+    margin: 0 auto;
+    padding: 50px 24px 80px;
+}
+.task h1 { font-size: clamp(28px, 4vw, 40px); margin: 0 0 14px; }
+.task .lead { color: var(--muted); font-size: 17px; margin: 0 0 28px; }
+
+.calc {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 28px 24px;
+    margin-bottom: 18px;
+    /* агрегат через CSS custom properties — складываем напрямую */
+    --v1: 0; --v2: 0; --v3: 0; --v4: 0;
+}
+
+.boxes {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 14px;
+    margin-bottom: 24px;
+}
+.box { display: block; cursor: pointer; position: relative; }
+/* ВАЖНО: чекбокс не display:none, а opacity:0 — иначе counter не считается */
+.box input {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+    width: 0; height: 0;
+}
+.card-vis {
+    display: block;
+    border: 2px solid var(--border);
+    background: var(--bg-2);
+    border-radius: 14px;
+    padding: 18px 14px;
+    text-align: center;
+    transition: all 0.18s;
+}
+.card-vis .val {
+    display: block;
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--text);
+    font-variant-numeric: tabular-nums;
+}
+.card-vis .hint {
+    display: block;
+    color: var(--muted);
+    font-size: 13px;
+    margin-top: 4px;
+}
+.box input:focus-visible + .card-vis { outline: 2px solid var(--primary-glow); outline-offset: 2px; }
+.box input:checked + .card-vis {
+    border-color: var(--primary-glow);
+    background: linear-gradient(135deg, rgba(0, 212, 204, 0.18), rgba(0, 163, 157, 0.08));
+    box-shadow: 0 6px 18px rgba(0, 163, 157, 0.25);
+}
+.box input:checked + .card-vis.neg {
+    border-color: #ff8da0;
+    background: linear-gradient(135deg, rgba(232, 88, 110, 0.2), rgba(232, 88, 110, 0.06));
+    box-shadow: 0 6px 18px rgba(232, 88, 110, 0.25);
+}
+
+/* Используем CSS-переменные на :root через :has() */
+.calc:has(input[data-v="10"]:checked)  { --v1: 10; }
+.calc:has(input[data-v="32"]:checked)  { --v2: 32; }
+.calc:has(input[data-v="64"]:checked)  { --v3: 64; }
+.calc:has(input[data-v="-15"]:checked) { --v4: -15; }
+
+.result {
+    display: flex;
+    align-items: baseline;
+    justify-content: center;
+    gap: 16px;
+    background: var(--bg-2);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px 24px;
+}
+.r-label {
+    font-size: 14px;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+}
+.r-value {
+    font-size: 42px;
+    font-weight: 700;
+    color: var(--primary-glow);
+    font-variant-numeric: tabular-nums;
+}
+/* через counter-style + counter-reset на родителе с calc() */
+.calc { counter-reset: sum calc(var(--v1) + var(--v2) + var(--v3) + var(--v4)); }
+.r-value::before { content: counter(sum); }
+
+.panel { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 24px 26px; }
+.panel h2 { margin: 0 0 10px; font-size: 19px; }
+.panel pre { background: var(--bg-2); border: 1px solid var(--border); border-radius: 10px; padding: 14px; color: var(--primary-glow); font-size: 13px; overflow-x: auto; }
+.panel code { font-family: 'JetBrains Mono', monospace; }
+.panel p strong { color: var(--text); }

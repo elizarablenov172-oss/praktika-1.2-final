@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>03 · Сетка A–E</title>
+    <link rel="stylesheet" href="../css/landing.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+    <div class="brand"><span class="brand-mark">+</span><span class="brand-name">03 · Сетка A–E</span></div>
+    <nav class="topnav"><a href="../index.html">← К списку задач</a></nav>
+</header>
+
+<main class="task">
+    <h1>Сетка A–E (grid-template-areas)</h1>
+    <p class="lead">На широком экране — пятизонная сетка. На узком (&lt; 768px) — колонка.</p>
+
+    <section class="abcde-wrap">
+        <div class="abcde">
+            <div class="z z-a">A · Header</div>
+            <div class="z z-b">B · Sidebar</div>
+            <div class="z z-c">C · Main</div>
+            <div class="z z-d">D · Aside</div>
+            <div class="z z-e">E · Footer</div>
+        </div>
+    </section>
+
+    <section class="panel info">
+        <h2>Как устроено</h2>
+        <p>Контейнер описывает <code>grid-template-areas</code>:</p>
+        <pre><code>"a a a"
+"b c d"
+"e e e"</code></pre>
+        <p>Каждая зона указывает <code>grid-area: a</code> и т. д.
+            Медиа-запрос на 768px переключает сетку в одну колонку.</p>
+    </section>
+</main>
+</body>
+</html>

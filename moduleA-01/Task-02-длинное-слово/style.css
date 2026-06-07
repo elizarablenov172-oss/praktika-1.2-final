@@ -1,0 +1,21 @@
+.all-words {
+    margin-top: 16px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+.word-chip {
+    background: var(--bg-2);
+    color: var(--muted);
+    border: 1px solid var(--border);
+    padding: 5px 10px;
+    border-radius: 99px;
+    font-size: 13px;
+    font-family: 'JetBrains Mono', monospace;
+}
+.word-chip.win {
+    background: linear-gradient(135deg, var(--primary), var(--primary-glow));
+    color: #03241f;
+    border-color: transparent;
+    font-weight: 700;
+}

@@ -1,0 +1,181 @@
+.task { max-width: 920px; margin: 0 auto; padding: 50px 24px 80px; }
+.task h1 { font-size: clamp(28px, 4vw, 40px); margin: 0 0 14px; }
+.task h1 code { background: rgba(0, 212, 204, 0.12); color: var(--primary-glow); padding: 1px 8px; border-radius: 6px; font-size: 0.8em; font-family: 'JetBrains Mono', monospace; }
+.task .lead { color: var(--muted); font-size: 17px; margin: 0 0 28px; }
+.task .lead strong { color: var(--text); }
+
+/* ===== Главная сцена: pixel-art ===== */
+.stage {
+    position: relative;
+    background: linear-gradient(180deg, #5dade2 0%, #85c1e9 60%, #aed6f1 100%);
+    border: 2px solid #1a3a5c;
+    border-radius: 8px;
+    height: 460px;
+    overflow: hidden;
+    margin-bottom: 22px;
+    image-rendering: pixelated;
+    image-rendering: -moz-crisp-edges;
+    image-rendering: crisp-edges;
+}
+.sky {
+    position: absolute;
+    top: 30px; left: 30px;
+    width: 60px; height: 28px;
+    background:
+        radial-gradient(circle at 8px 8px, #fff 6px, transparent 6px),
+        radial-gradient(circle at 22px 6px, #fff 5px, transparent 5px),
+        radial-gradient(circle at 36px 8px, #fff 4px, transparent 4px);
+    opacity: 0.9;
+}
+.sky::after {
+    content: '';
+    position: absolute;
+    top: 80px; right: -300px;
+    width: 60px; height: 28px;
+    background: inherit;
+}
+.floor {
+    position: absolute;
+    left: 0; right: 0; bottom: 0;
+    height: 100px;
+    background:
+        /* Кирпичная кладка */
+        repeating-linear-gradient(90deg,
+            #8b4513 0,
+            #8b4513 60px,
+            #6b3410 60px, #6b3410 62px,
+            #a0522d 62px, #a0522d 122px,
+            #6b3410 122px, #6b3410 124px),
+        linear-gradient(180deg, #a0522d, #8b4513);
+    border-top: 4px solid #5c2810;
+    box-shadow: inset 0 4px 0 rgba(255,255,255,0.15);
+}
+
+.signs {
+    position: absolute;
+    top: 20px; left: 0; right: 0;
+    display: flex;
+    justify-content: space-around;
+    color: #1a3a5c;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    font-family: 'JetBrains Mono', 'Courier New', monospace;
+    z-index: 3;
+}
+.signs span {
+    background: rgba(255,255,255,0.85);
+    padding: 6px 12px;
+    border: 2px solid #1a3a5c;
+    border-radius: 4px;
+    box-shadow: 3px 3px 0 rgba(0,0,0,0.2);
+}
+
+/* Pixel-art герой */
+.hero {
+    position: absolute;
+    bottom: 82px;          /* стоит на кирпичной кладке */
+    left: -180px;
+    height: 320px;         /* 64×128 → масштаб ×5 — крупный pixel-art */
+    width: auto;
+    image-rendering: pixelated;
+    image-rendering: -moz-crisp-edges;
+    image-rendering: crisp-edges;
+    animation: march var(--march-dur, 7s) linear infinite;
+    filter: drop-shadow(6px 8px 0 rgba(0,0,0,0.3));
+    pointer-events: none;
+}
+@keyframes march {
+    0%   { left: -180px; }
+    100% { left: 100%; }
+}
+.hero.paused { animation-play-state: paused; }
+
+/* ===== Контролы ===== */
+.controls {
+    display: flex;
+    gap: 18px;
+    align-items: center;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 14px 18px;
+    margin-bottom: 24px;
+    flex-wrap: wrap;
+}
+.controls label { color: var(--muted); font-size: 13px; display: flex; gap: 10px; align-items: center; }
+.controls input[type=range] { width: 200px; accent-color: var(--primary-glow); }
+.controls button {
+    background: linear-gradient(135deg, var(--primary), var(--primary-glow));
+    color: #03241f;
+    border: 0;
+    padding: 9px 18px;
+    border-radius: 8px;
+    font-weight: 700;
+    cursor: pointer;
+    font: inherit;
+    font-weight: 700;
+}
+.controls .muted { color: var(--muted); font-size: 12px; margin-left: auto; }
+.controls .muted a { color: var(--primary-glow); text-decoration: none; }
+.controls .muted a:hover { text-decoration: underline; }
+
+/* ===== Учебная панель ===== */
+.panel { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 24px 26px; }
+.panel h2 { margin: 0 0 10px; font-size: 19px; }
+.panel h2 code { background: rgba(0, 212, 204, 0.12); color: var(--primary-glow); padding: 1px 6px; border-radius: 4px; font-family: 'JetBrains Mono', monospace; font-size: 14px; }
+.panel pre { background: var(--bg-2); border: 1px solid var(--border); border-radius: 10px; padding: 14px; color: var(--primary-glow); font-size: 13px; overflow-x: auto; font-family: 'JetBrains Mono', monospace; margin-top: 12px; }
+.panel code { background: rgba(0, 212, 204, 0.12); color: var(--primary-glow); padding: 1px 5px; border-radius: 4px; font-family: 'JetBrains Mono', monospace; font-size: 13px; }
+
+.demo-row {
+    display: grid;
+    grid-template-columns: 90px 1fr;
+    align-items: center;
+    gap: 16px;
+    margin: 12px 0;
+}
+.demo-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    color: var(--primary-glow);
+    text-align: right;
+}
+.demo-frame {
+    background: linear-gradient(180deg, #1a2742, #243553);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    height: 200px;
+    overflow: hidden;
+    position: relative;
+}
+.demo-sprite {
+    position: absolute;
+    bottom: 6px;
+    left: calc(50% - 50px);
+    width: 100px;
+    height: 200px;
+    background-image: url('sprite.svg');
+    background-repeat: no-repeat;
+    background-size: 800px 200px;
+    background-position: 0 0;
+    transform-origin: bottom center;
+    transform: scale(0.85);
+}
+.demo-sprite.linear  { animation: cycle 1s linear   infinite; }
+.demo-sprite.stepped { animation: cycle 1s steps(8) infinite; }
+@keyframes cycle {
+    from { background-position:    0px 0; }
+    to   { background-position: -800px 0; }
+}
+.demo-note {
+    position: absolute;
+    bottom: 10px;
+    right: 14px;
+    color: var(--muted);
+    font-size: 12px;
+    font-family: 'JetBrains Mono', monospace;
+    background: rgba(0,0,0,0.3);
+    padding: 4px 8px;
+    border-radius: 4px;
+}

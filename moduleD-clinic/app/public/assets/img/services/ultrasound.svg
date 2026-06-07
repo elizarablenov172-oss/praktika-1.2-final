@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#6c5ce7"/><stop offset="100%" stop-color="#4a00e0"/></linearGradient></defs>
+  <!-- Датчик УЗИ -->
+  <rect x="20" y="8" width="24" height="16" rx="4" fill="url(#g)"/>
+  <rect x="26" y="22" width="12" height="14" rx="2" fill="url(#g)"/>
+  <!-- Волны -->
+  <path d="M16 42 Q32 38 48 42" stroke="url(#g)" stroke-width="2.5" fill="none"/>
+  <path d="M12 50 Q32 44 52 50" stroke="url(#g)" stroke-width="2.5" fill="none" opacity="0.7"/>
+  <path d="M10 58 Q32 52 54 58" stroke="url(#g)" stroke-width="2.5" fill="none" opacity="0.4"/>
+</svg>

@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>02 · Самое длинное слово</title>
+    <link rel="stylesheet" href="../css/landing.css">
+    <link rel="stylesheet" href="../Task-01-палиндром/style.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+    <div class="brand"><span class="brand-mark">+</span><span class="brand-name">02 · Самое длинное слово</span></div>
+    <nav class="topnav"><a href="../index.html">← К списку задач</a></nav>
+</header>
+
+<main class="task">
+    <h1>Самое длинное слово</h1>
+    <p class="lead">Из текста выбираем самое длинное слово. Кириллица — без проблем: используем
+        <code>\p{L}+</code> с флагом <code>u</code>.</p>
+
+    <section class="panel">
+        <label for="inp">Введите текст:</label>
+        <textarea id="inp" rows="4" placeholder="Поликлиника предлагает высококвалифицированное обслуживание."></textarea>
+        <div class="row">
+            <button id="btn" type="button">Найти</button>
+            <button id="ex" type="button" class="ghost">Пример</button>
+        </div>
+        <div id="out" class="out" aria-live="polite"></div>
+        <div id="all" class="all-words"></div>
+    </section>
+
+    <section class="panel info">
+        <h2>Подсказка</h2>
+        <p>Если самых длинных несколько — берём <strong>первое</strong>.
+            Регулярка <code>/\p{L}+/gu</code> ловит слова в любом языке (включая ё и дефисы делим).</p>
+    </section>
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,66 @@
+.task {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 50px 24px 80px;
+}
+.task h1 {
+    font-size: clamp(28px, 4vw, 40px);
+    margin: 0 0 14px;
+}
+.task .lead { color: var(--muted); font-size: 17px; margin: 0 0 28px; }
+.panel {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 24px 26px;
+    margin-bottom: 18px;
+}
+.panel h2 { margin: 0 0 10px; font-size: 19px; }
+.panel label { display: block; font-size: 13px; color: var(--muted); margin-bottom: 8px; text-transform: uppercase; letter-spacing: 1px; }
+.panel input[type=text], .panel textarea {
+    width: 100%;
+    padding: 12px 14px;
+    background: var(--bg-2);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    font: inherit;
+    font-size: 16px;
+    outline: none;
+    transition: border-color 0.15s;
+}
+.panel input[type=text]:focus, .panel textarea:focus { border-color: var(--primary-glow); }
+.row { display: flex; gap: 10px; margin-top: 14px; flex-wrap: wrap; }
+button {
+    background: linear-gradient(135deg, var(--primary), var(--primary-glow));
+    color: #03241f;
+    border: 0;
+    padding: 11px 22px;
+    border-radius: 10px;
+    font-weight: 700;
+    cursor: pointer;
+    font: inherit;
+    font-weight: 700;
+    transition: transform 0.1s, box-shadow 0.15s;
+}
+button:hover { box-shadow: 0 8px 20px rgba(0, 163, 157, 0.4); }
+button:active { transform: translateY(1px); }
+button.ghost {
+    background: transparent;
+    color: var(--text);
+    border: 1px solid var(--border);
+}
+button.ghost:hover { border-color: var(--primary-glow); box-shadow: none; }
+.out {
+    margin-top: 20px;
+    padding: 16px 18px;
+    border-radius: 10px;
+    background: var(--bg-2);
+    border: 1px solid var(--border);
+    min-height: 24px;
+    font-size: 16px;
+}
+.out.ok { border-color: rgba(46, 204, 113, 0.5); color: #6ee7a7; }
+.out.no { border-color: rgba(232, 88, 110, 0.5); color: #ff8da0; }
+.info ol { padding-left: 22px; color: var(--muted); }
+.info code { background: rgba(0, 212, 204, 0.12); color: var(--primary-glow); padding: 1px 5px; border-radius: 4px; font-size: 13px; }

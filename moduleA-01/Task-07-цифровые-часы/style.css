@@ -1,0 +1,53 @@
+.task {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 50px 24px 80px;
+    text-align: center;
+}
+.task h1 { font-size: clamp(28px, 4vw, 40px); margin: 0 0 14px; }
+.task .lead { color: var(--muted); font-size: 17px; margin: 0 0 36px; text-align: center; }
+
+.clock-wrap {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 50px 24px;
+    margin-bottom: 24px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+}
+
+.clock {
+    font-family: 'JetBrains Mono', 'Courier New', monospace;
+    font-variant-numeric: tabular-nums;
+    font-weight: 700;
+    font-size: clamp(48px, 12vw, 96px);
+    color: var(--primary-glow);
+    letter-spacing: 4px;
+    text-shadow: 0 0 30px rgba(0, 212, 204, 0.4);
+}
+.clock .sep {
+    color: var(--muted);
+    animation: blink 1s steps(2) infinite;
+}
+@keyframes blink {
+    50% { opacity: 0.3; }
+}
+
+.meta { margin-top: 24px; }
+.date {
+    font-size: 22px;
+    color: var(--text);
+    font-weight: 600;
+}
+.weekday {
+    color: var(--muted);
+    font-size: 15px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-top: 6px;
+}
+
+.panel { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 24px 26px; text-align: left; }
+.panel h2 { margin: 0 0 10px; font-size: 19px; }
+.panel ul { padding-left: 22px; color: var(--muted); }
+.panel code { background: rgba(0, 212, 204, 0.12); color: var(--primary-glow); padding: 1px 5px; border-radius: 4px; font-family: 'JetBrains Mono', monospace; font-size: 13px; }

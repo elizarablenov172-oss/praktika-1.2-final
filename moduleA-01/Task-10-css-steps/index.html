@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>10 · CSS Steps</title>
+    <link rel="stylesheet" href="../css/landing.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+    <div class="brand"><span class="brand-mark">+</span><span class="brand-name">10 · CSS Steps — анимация</span></div>
+    <nav class="topnav"><a href="../index.html">← К списку задач</a></nav>
+</header>
+
+<main class="task">
+    <h1>Pixel-art ходьба через <code>steps()</code></h1>
+    <p class="lead">Pixel-art персонаж в стиле классических 8-bit платформеров идёт по коридору клиники.
+        Спрайт прокручивается дискретными скачками — это и есть фишка <code>animation-timing-function: steps()</code>.</p>
+
+    <!-- Главная сцена с pixel-art героем -->
+    <section class="stage">
+        <div class="sky"></div>
+        <div class="floor"></div>
+        <img class="hero" src="pixel-walk.gif" alt="Pixel-art walking character">
+        <div class="signs">
+            <span>★ 1-1</span>
+            <span>Терапевт</span>
+            <span>УЗИ</span>
+            <span>Выход →</span>
+        </div>
+    </section>
+
+    <section class="controls">
+        <label>Скорость прохода
+            <input type="range" id="speed" min="3" max="20" step="0.5" value="7">
+            <span id="speed-val">7 с</span>
+        </label>
+        <button id="toggle" type="button">Пауза</button>
+        <small class="muted">Спрайт — <a href="https://commons.wikimedia.org/wiki/File:Sad_Character_Walk_Cycle.gif" target="_blank" rel="noopener">Wikimedia Commons</a></small>
+    </section>
+
+    <!-- Учебная панель -->
+    <section class="panel">
+        <h2>Как работает <code>steps()</code></h2>
+        <p style="color: var(--muted); margin: 0 0 14px;">Любая walking-анимация в играх — это лист кадров (sprite sheet),
+            который смещают по горизонтали. В CSS это делает <code>background-position</code>,
+            а <code>steps(N)</code> переключает <strong>скачками</strong> вместо плавного скольжения.</p>
+
+        <div class="demo-row">
+            <div class="demo-label">linear</div>
+            <div class="demo-frame">
+                <div class="demo-sprite linear"></div>
+                <div class="demo-note">плавно скользит</div>
+            </div>
+        </div>
+        <div class="demo-row">
+            <div class="demo-label">steps(8)</div>
+            <div class="demo-frame">
+                <div class="demo-sprite stepped"></div>
+                <div class="demo-note">8 чётких поз</div>
+            </div>
+        </div>
+
+        <h2 style="margin-top: 24px;">Код учебной анимации</h2>
+        <pre><code>.demo-sprite {
+  width: 100px; height: 200px;
+  background: url('sprite.svg') 0 0 / 800px 200px no-repeat;
+}
+.demo-sprite.linear  { animation: cycle 1s linear   infinite; }
+.demo-sprite.stepped { animation: cycle 1s steps(8) infinite; }
+@keyframes cycle {
+  from { background-position:    0px 0; }
+  to   { background-position: -800px 0; }
+}</code></pre>
+
+        <h2 style="margin-top: 24px;">А что насчёт главного героя?</h2>
+        <p style="color: var(--muted); margin: 0;">Pixel-art GIF сверху — уже сам по себе sprite-sheet,
+            но «закодированный» в формате GIF: кадры переключаются движком декодера.
+            CSS лишь перемещает контейнер слева направо через <code>@keyframes march</code>.
+            Получается классический side-scrolling вид как в 8-bit играх.</p>
+    </section>
+</main>
+<script src="script.js"></script>
+</body>
+</html>

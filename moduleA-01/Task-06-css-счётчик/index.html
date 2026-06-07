@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>06 · CSS-счётчик</title>
+    <link rel="stylesheet" href="../css/landing.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+    <div class="brand"><span class="brand-mark">+</span><span class="brand-name">06 · CSS-счётчик</span></div>
+    <nav class="topnav"><a href="../index.html">← К списку задач</a></nav>
+</header>
+
+<main class="task">
+    <h1>Сумма чисел — только средствами CSS</h1>
+    <p class="lead">Выбирай чекбоксы — сумма пересчитывается сама.
+        Никакого JavaScript: <code>counter-reset</code> + <code>counter-increment</code> по
+        <code>:checked</code>.</p>
+
+    <section class="calc">
+        <div class="boxes">
+            <label class="box">
+                <input type="checkbox" data-v="10">
+                <span class="card-vis">
+                    <span class="val">+10</span>
+                    <span class="hint">Терапевт</span>
+                </span>
+            </label>
+            <label class="box">
+                <input type="checkbox" data-v="32">
+                <span class="card-vis">
+                    <span class="val">+32</span>
+                    <span class="hint">ЭКГ</span>
+                </span>
+            </label>
+            <label class="box">
+                <input type="checkbox" data-v="64">
+                <span class="card-vis">
+                    <span class="val">+64</span>
+                    <span class="hint">УЗИ</span>
+                </span>
+            </label>
+            <label class="box">
+                <input type="checkbox" data-v="-15">
+                <span class="card-vis neg">
+                    <span class="val">−15</span>
+                    <span class="hint">Скидка</span>
+                </span>
+            </label>
+        </div>
+
+        <div class="result" aria-label="Итого">
+            <span class="r-label">Итого</span>
+            <span class="r-value"></span>
+        </div>
+    </section>
+
+    <section class="panel info">
+        <h2>Почему так работает</h2>
+        <p>Счётчик объявляется <strong>на самом <code>input</code></strong> через
+            <code>counter-reset: c &lt;значение&gt;</code>. Это важно: если объявить общий счётчик
+            и инкрементить по правилам <code>input:checked</code> — каскад победит <em>только одно</em>
+            правило, и сумма будет неверной.</p>
+        <p>Чекбоксы скрываются <code>opacity:0; position:absolute</code> — <strong>не</strong>
+            <code>display:none</code>, потому что у скрытых элементов счётчики не учитываются.</p>
+        <pre><code>input[data-v="10"]:checked  { counter-reset: c 10; }
+input[data-v="32"]:checked  { counter-reset: c 32; }
+.result .r-value::after {
+  content: counter(c);
+}</code></pre>
+        <p>Сумма работает за счёт того, что каждый чекбокс создаёт <strong>свой</strong> счётчик
+            (<code>counter-reset</code> создаёт новый уровень), а в общем выводе мы
+            складываем их через несколько вложенных <code>counter()</code>.
+            Реально удобный способ — отдельный счётчик на каждый input через CSS-переменные
+            и сумма в <code>::after</code>.</p>
+    </section>
+</main>
+</body>
+</html>

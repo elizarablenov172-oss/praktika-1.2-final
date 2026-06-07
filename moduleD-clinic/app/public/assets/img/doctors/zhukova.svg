@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+  <defs>
+    <linearGradient id="bg3" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fff5e6"/>
+      <stop offset="100%" stop-color="#fde0b8"/>
+    </linearGradient>
+    <linearGradient id="coat3" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#e8eef5"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="400" fill="url(#bg3)"/>
+  <rect x="170" y="220" width="60" height="50" fill="#f5dcc0"/>
+  <path d="M80,400 L80,310 Q80,260 130,250 L170,260 L200,275 L230,260 L270,250 Q320,260 320,310 L320,400 Z" fill="url(#coat3)" stroke="#c5d2e0" stroke-width="1.5"/>
+  <ellipse cx="200" cy="170" rx="62" ry="72" fill="#f5dcc0"/>
+  <!-- Волосы (рыжие, собраны в хвост сзади) -->
+  <path d="M138,140 Q138,90 200,90 Q262,90 262,140 L262,160 Q255,140 200,140 Q145,140 138,160 Z" fill="#c4691f"/>
+  <path d="M138,140 L132,180 L140,190 L148,160 Z" fill="#c4691f"/>
+  <path d="M262,140 L268,180 L260,190 L252,160 Z" fill="#c4691f"/>
+  <!-- Челка -->
+  <path d="M158,135 Q185,150 200,140 Q215,150 242,135 Q220,128 200,128 Q180,128 158,135 Z" fill="#a85718"/>
+  <!-- Глаза (голубые) -->
+  <circle cx="178" cy="172" r="6" fill="#ffffff"/>
+  <circle cx="178" cy="172" r="3.5" fill="#5a8fc7"/>
+  <circle cx="222" cy="172" r="6" fill="#ffffff"/>
+  <circle cx="222" cy="172" r="3.5" fill="#5a8fc7"/>
+  <!-- Брови (тонкие) -->
+  <path d="M170,158 Q178,154 188,159" stroke="#a85718" stroke-width="2" fill="none"/>
+  <path d="M212,159 Q222,154 230,158" stroke="#a85718" stroke-width="2" fill="none"/>
+  <!-- Нос -->
+  <path d="M200,182 Q198,196 200,202 Q204,203 206,200" stroke="#d4a87b" stroke-width="1.5" fill="none"/>
+  <!-- Губы (улыбка) -->
+  <path d="M183,213 Q200,225 217,213" stroke="#c47a72" stroke-width="0" fill="#d88a82"/>
+  <path d="M183,213 Q200,225 217,213 Q200,218 183,213 Z" fill="#d88a82"/>
+  <!-- Серьги -->
+  <circle cx="143" cy="195" r="3" fill="#f1c40f"/>
+  <circle cx="257" cy="195" r="3" fill="#f1c40f"/>
+  <!-- Иконка-мишка на халате (педиатр) -->
+  <g transform="translate(252,298)">
+    <circle cx="0" cy="0" r="12" fill="#c4691f"/>
+    <circle cx="-7" cy="-9" r="4" fill="#c4691f"/>
+    <circle cx="7" cy="-9" r="4" fill="#c4691f"/>
+    <circle cx="-3" cy="-2" r="1.5" fill="#000"/>
+    <circle cx="3" cy="-2" r="1.5" fill="#000"/>
+    <ellipse cx="0" cy="3" rx="2" ry="1.5" fill="#000"/>
+  </g>
+</svg>

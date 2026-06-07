@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>04 · Сдвиг строк</title>
+    <link rel="stylesheet" href="../css/landing.css">
+    <link rel="stylesheet" href="../Task-01-палиндром/style.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+    <div class="brand"><span class="brand-mark">+</span><span class="brand-name">04 · Сдвиг строк</span></div>
+    <nav class="topnav"><a href="../index.html">← К списку задач</a></nav>
+</header>
+
+<main class="task">
+    <h1>shiftedDiff(a, b)</h1>
+    <p class="lead">Сколько символов нужно сдвинуть строку <code>a</code>, чтобы получить <code>b</code>?
+        Если это невозможно — <code>-1</code>.</p>
+
+    <section class="panel">
+        <div class="two">
+            <div>
+                <label for="a">Строка A</label>
+                <input type="text" id="a" value="coffee">
+            </div>
+            <div>
+                <label for="b">Строка B</label>
+                <input type="text" id="b" value="eecoff">
+            </div>
+        </div>
+        <div class="row">
+            <button id="btn" type="button">Сравнить</button>
+            <button id="ex" type="button" class="ghost">Случайный пример</button>
+        </div>
+        <div id="out" class="out" aria-live="polite"></div>
+        <div id="vis" class="shift-vis"></div>
+    </section>
+
+    <section class="panel info">
+        <h2>Алгоритм</h2>
+        <ol>
+            <li>Если <code>a.length !== b.length</code> — сразу <code>-1</code>.</li>
+            <li>Удваиваем <code>b</code>: <code>b + b</code>. Любая ротация <code>a</code> лежит внутри.</li>
+            <li>Берём <code>(b + b).indexOf(a)</code> — это и есть число сдвигов; <code>-1</code> если не нашли.</li>
+        </ol>
+    </section>
+</main>
+<script src="script.js"></script>
+</body>
+</html>
