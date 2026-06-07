@@ -21,8 +21,8 @@
 ### 1. Клонируем
 
 ```bash
-git clone https://github.com/<твой-логин>/praktika-1.2.git
-cd praktika-1.2
+git clone https://github.com/elizarablenov172-oss/praktika-1.2-final.git
+cd praktika-1.2-final
 ```
 
 ### 2. Готовим .env файлы
